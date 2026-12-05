@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regenerate</title>
+<meta name="description" content="Her gün bir söz, hayata nasıl çevrileceğiyle birlikte.">
+<meta name="theme-color" content="#2a3a56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Regenerate">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Regenerate</h1>
+    <nav class="nav" aria-label="Günler">
+      <button id="prev" aria-label="Önceki gün">‹</button>
+      <button id="today">Bugün</button>
+      <button id="next" aria-label="Sonraki gün">›</button>
+    </nav>
+  </header>
+
+  <article class="sheet" aria-label="Takvim yaprağı">
+    <div class="binding"></div>
+    <div class="leaf" id="leaf">
+      <div class="head"><span class="wd" id="wd"></span><span id="my"></span></div>
+      <div class="big" id="day"></div>
+      <div class="sub" id="sub"></div>
+      <blockquote class="quote" id="quote"></blockquote>
+    </div>
+  </article>
+
+  <section class="sheet back" aria-label="Hayata çevir">
+    <p class="angle" id="angle"></p>
+    <p class="para" id="para"></p>
+    <div class="step"><b>Yarın için tek adım</b><p id="step"></p></div>
+    <div class="ask"><b>Kendine sor</b><p id="ask"></p></div>
+    <label class="n" for="note">Bununla ne yaptım?</label>
+    <textarea id="note" placeholder="Kısa bir not: nerede denedin, ne oldu? (Sadece bu cihazda saklanır.)"></textarea>
+  </section>
+
+  <section class="sheet more">
+    <details>
+      <summary>Tüm sözler</summary>
+      <ol class="all" id="all"></ol>
+    </details>
+    <details>
+      <summary>Telefona ve Mac'e ekle</summary>
+      <ul class="howto">
+        <li><b>iPhone:</b> Safari'de aç → Paylaş → <b>Ana Ekrana Ekle</b>.</li>
+        <li><b>Android:</b> Chrome'da aç → ⋮ → <b>Ana ekrana ekle</b>.</li>
+        <li><b>Mac:</b> Safari'de aç → Dosya → <b>Dock'a Ekle</b> (Chrome'da: ⋮ → Yayınla, kaydet ve paylaş → <b>Sayfayı uygulama olarak yükle</b>).</li>
+        <li><b>Bildirim:</b> Her akşam 19:00 civarı ntfy uygulamasından gelir. Bildirime basınca o günün sayfası açılır.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script src="js/pick.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

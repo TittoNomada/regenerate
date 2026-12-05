@@ -1,0 +1,61 @@
+/* Saatli Maarif Takvimi fikri: duvar laciverti zemin, beyaz yaprak, takvim kırmızısı. */
+:root {
+  color-scheme: light dark;
+  --wall: #2a3a56; --paper: #ffffff; --paper2: #f4f5f8; --ink: #15181e;
+  --muted: #5a606d; --red: #cf2219; --line: #e4e6ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --wall: #0d1421; --paper: #161d2b; --paper2: #1d2536; --ink: #eceff5; --muted: #9aa3b6; --red: #ff5d50; --line: #2a3346; }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.6 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; }
+.wrap { max-width: 720px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) max(4vw, 14px) calc(48px + env(safe-area-inset-bottom)); }
+button, textarea { font: inherit; color: inherit; }
+button { min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; margin: 8px 0 18px; flex-wrap: wrap; }
+.top h1 { font: 700 24px/1.1 Oswald, sans-serif; letter-spacing: .02em; margin: 0; }
+.nav { display: flex; gap: 8px; }
+.nav button { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; min-width: 44px; padding: 0 12px; }
+
+.sheet { background: var(--paper); border-radius: 6px 6px 14px 14px; box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
+.binding { height: 34px; background: var(--red); border-radius: 6px 6px 0 0; position: relative; }
+.binding::before, .binding::after { content: ""; position: absolute; top: -10px; width: 14px; height: 26px; border-radius: 7px; background: #c9ccd4; box-shadow: inset 0 -3px 0 #8f939c; }
+.binding::before { left: 30%; } .binding::after { right: 30%; }
+.leaf { padding: 22px clamp(20px, 5vw, 48px) 34px; transition: transform .45s ease, opacity .45s ease; }
+.leaf.tear { transform: translateY(-26px) rotate(-1.5deg); opacity: 0; }
+.head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.head .wd { color: var(--ink); }
+.big { font: 700 clamp(104px, 26vw, 180px)/.9 Oswald, sans-serif; text-align: center; margin: 18px 0 6px; font-variant-numeric: tabular-nums; }
+.big.sun { color: var(--red); }
+.sub { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.quote { font: italic 500 clamp(22px, 4.4vw, 34px)/1.3 Literata, Georgia, serif; text-align: center; text-wrap: balance; margin: 0 auto; max-width: 30ch; }
+
+.back { margin-top: 22px; padding: clamp(20px, 5vw, 40px); }
+.angle { font: 700 14px/1 "Source Sans 3", sans-serif; color: var(--red); margin: 0 0 10px; }
+.para { font: 400 18px/1.65 Literata, Georgia, serif; margin: 0 0 24px; }
+.step { background: #cf2219; color: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
+.step b, .ask b { display: block; font-size: 14px; margin-bottom: 2px; }
+.step b { opacity: .9; }
+.step p { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+.ask { background: var(--paper2); border-radius: 12px; padding: 14px 20px; margin-bottom: 24px; }
+.ask b { color: var(--muted); }
+.ask p { margin: 0; font-size: 17px; }
+label.n { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+textarea { width: 100%; min-height: 96px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper2); padding: 12px 14px; font-size: 16px; resize: vertical; }
+
+.more { margin-top: 22px; padding: 6px clamp(20px, 5vw, 40px); }
+details { border-bottom: 1px solid var(--line); }
+details:last-child { border-bottom: 0; }
+summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 44px; }
+.all { margin: 0 0 16px; padding-left: 1.4em; }
+.all li { margin: 6px 0; }
+.all a { color: inherit; text-decoration: none; }
+.all a:hover { text-decoration: underline; }
+.all small { color: var(--muted); }
+.howto { margin: 0 0 16px; padding-left: 1.2em; }
+.howto li { margin: 6px 0; }

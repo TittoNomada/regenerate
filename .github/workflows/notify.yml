@@ -1,0 +1,38 @@
+name: Günün sözü bildirimi
+
+on:
+  schedule:
+    # Her gün 16:07 UTC = 19:07 İstanbul. GitHub yoğun saatlerde birkaç dakika ile bir saate kadar gecikebilir.
+    - cron: '7 16 * * *'
+  workflow_dispatch: # Actions sekmesinden elle "Run workflow" ile test için
+
+permissions:
+  contents: write # sadece aşağıdaki canlı tutma adımı için
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Bildirimi gönder
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node scripts/notify.js
+
+      # GitHub, 60 gün commit gelmeyen herkese açık repolarda zamanlanmış işleri durdurur.
+      # Son commit 50 günden eskiyse boş bir commit atarak bunu önler.
+      - name: Repoyu canlı tut
+        if: github.event_name == 'schedule'
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Canlı tutma (otomatik)"
+            git push
+          fi
