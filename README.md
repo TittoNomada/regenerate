@@ -9,7 +9,7 @@ Her gün Notion'daki **Özlü Cümleler** sayfasından bir söz ve onu hayata na
 - `data/quotes.json`: Sözler ve yorumları. Yeni söz eklemek için bu dosyaya yeni bir kayıt eklenir.
 - `js/pick.js`: Hangi gün hangi sözün geleceğini hesaplar. Site ve bildirim aynı hesabı kullanır. Sözler 5 Aralık 2026'dan itibaren sırayla döner.
 - `js/app.js`, `index.html`, `css/`: Site (PWA, Progressive ile aynı yapı). Notlar sadece cihazda saklanır.
-- `.github/workflows/notify.yml` ve `scripts/notify.js`: Her gün 19:07'de (İstanbul) günün sözünü [ntfy](https://ntfy.sh) ile gönderir. Sözler başa dönmeden 2 gün önce "yeni sözler zamanı" hatırlatması atar.
+- `.github/workflows/notify.yml` ve `scripts/notify.js`: Günün sözünü [ntfy](https://ntfy.sh) ile her akşam tam 19:00'da (İstanbul) gönderir. GitHub'ın zamanlayıcısı saatlerce gecikebildiği için iş gün içinde üç kez çalışır ve bugünün ve yarının bildirimini ntfy'a önceden bırakır. Teslim saatini ntfy tutar. `state/scheduled.json` hangi günlerin bırakıldığını kaydeder, böylece her gün tek bildirim gider. Sözler başa dönmeden 2 gün önce "yeni sözler zamanı" hatırlatması atar.
 
 ## Kurulum (bir kez)
 
@@ -20,8 +20,8 @@ Her gün Notion'daki **Özlü Cümleler** sayfasından bir söz ve onu hayata na
 
 ## Bilinmesi gerekenler
 
-- GitHub zamanlanmış işleri yoğun saatlerde birkaç dakika ile bir saate kadar geciktirebilir.
-- Herkese açık repolarda 60 gün commit gelmezse zamanlanmış işler durur. İş bunu önlemek için 50 günde bir boş bir commit atar.
+- Bildirim, bir gün önceden ya da aynı gün 19:00'dan önce ntfy'a bırakılır. GitHub bir günün üç çalışmasını da 19:00'dan sonraya kaydırırsa o günün bildirimi atlanır, ama bu bir gün önceki çalışmalar da kaçmadıkça olmaz.
+- Herkese açık repolarda 60 gün commit gelmezse zamanlanmış işler durur. İş her gün kayıt dosyasını güncellediği için bu sorun olmaz.
 - Bu repo herkese açık, yani sözler ve yorumlar da herkese açık. Gizli olan tek şey ntfy kanal adı.
 
 ## Yeni sözler

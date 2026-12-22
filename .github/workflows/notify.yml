@@ -1,13 +1,22 @@
 name: Günün sözü bildirimi
 
+# Bildirim her akşam tam 19:00'da (İstanbul) gelir. GitHub'ın zamanlayıcısı saatlerce
+# gecikebildiği için iş gün içinde birkaç kez çalışır ve bugünün ve yarının bildirimini
+# ntfy'a önceden bırakır. Hangi günlerin bırakıldığı state/scheduled.json'da tutulur,
+# böylece iş kaç kez çalışırsa çalışsın her gün tek bildirim gider.
 on:
   schedule:
-    # Her gün 16:07 UTC = 19:07 İstanbul. GitHub yoğun saatlerde birkaç dakika ile bir saate kadar gecikebilir.
-    - cron: '7 16 * * *'
-  workflow_dispatch: # Actions sekmesinden elle "Run workflow" ile test için
+    - cron: '23 2 * * *'   # 05:23 İstanbul
+    - cron: '23 8 * * *'   # 11:23 İstanbul
+    - cron: '23 13 * * *'  # 16:23 İstanbul
+  workflow_dispatch: # Actions sekmesinden elle "Run workflow"
 
 permissions:
-  contents: write # sadece aşağıdaki canlı tutma adımı için
+  contents: write # state/scheduled.json'u kaydetmek için
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
 
 jobs:
   notify:
@@ -15,24 +24,21 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
-      - name: Bildirimi gönder
+      - name: Bildirimleri 19:00 için bırak
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node scripts/notify.js
 
-      # GitHub, 60 gün commit gelmeyen herkese açık repolarda zamanlanmış işleri durdurur.
-      # Son commit 50 günden eskiyse boş bir commit atarak bunu önler.
-      - name: Repoyu canlı tut
-        if: github.event_name == 'schedule'
+      # Kayıt dosyasını kaydeder. Her gün bir commit atıldığı için GitHub'ın
+      # "60 gün commit yoksa zamanlanmış işleri durdur" kuralı da devreye girmez.
+      - name: Kaydı kaydet
         run: |
-          last=$(git log -1 --format=%ct)
-          now=$(date +%s)
-          if [ $(( (now - last) / 86400 )) -ge 50 ]; then
+          if [ -n "$(git status --porcelain state)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit --allow-empty -m "Canlı tutma (otomatik)"
+            git add state
+            git commit -m "Bildirim kaydı (otomatik)"
+            git pull --rebase origin main
             git push
           fi
